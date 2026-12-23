@@ -1,0 +1,47 @@
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent!important;color-scheme:dark}body{font-family:"Microsoft JhengHei",sans-serif}
+@property --wind-front{syntax:"<length>";inherits:true;initial-value:-550px}
+#canvas{position:absolute;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;--accent:#e9b2c6;--accent-rgb:233,178,198;--wind-front:-550px;--ink:#835b71;--petal-main:#e6a3bd;--petal-alt:#fff0f3;--petal-edge:#c7839f;--wind-ink:#d3a2b9}
+#canvas[data-season=summer]{--ink:#426f61;--petal-main:#fff7e3;--petal-alt:#d6e7c9;--petal-edge:#83aa91;--wind-ink:#b7d8be}
+#canvas[data-season=autumn]{--ink:#866043;--petal-main:#eeb074;--petal-alt:#ffe1b2;--petal-edge:#c68449;--wind-ink:#e9c79b}
+#canvas[data-season=winter]{--ink:#536f89;--petal-main:#fff;--petal-alt:#deebf7;--petal-edge:#9bb4cc;--wind-ink:#e0edf8}
+.backdrop{position:absolute;inset:0;--board-rgb:233,178,198;background:radial-gradient(ellipse at 30% 4%,#fff8,transparent 70%),rgb(var(--board-rgb));overflow:hidden}
+.backdrop:after{content:"";position:absolute;inset:0;opacity:.15;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#846e6714 3px 4px),repeating-linear-gradient(90deg,transparent 0 3px,#ffffff29 3px 4px);mix-blend-mode:multiply;pointer-events:none}
+.season-art{position:absolute;inset:0;width:1920px;height:1080px}
+#board-next{opacity:0}
+.is-transitioning{animation:season-front 7s linear both}
+.is-transitioning #board-next{opacity:1;-webkit-mask-image:linear-gradient(135deg,#000 calc(var(--wind-front) - 100px),transparent calc(var(--wind-front) + 100px));mask-image:linear-gradient(135deg,#000 calc(var(--wind-front) - 100px),transparent calc(var(--wind-front) + 100px))}
+.scene-heading{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:20px;letter-spacing:4px;color:var(--ink);text-shadow:0 1px #fff7}
+.scene-heading .seal{width:36px;height:40px;border:1px solid currentColor;display:grid;place-items:center;font:23px serif;letter-spacing:0}
+.heading-name{font:28px "Noto Serif TC","Microsoft JhengHei",serif;letter-spacing:5px}.heading-divider{height:23px;width:1px;background:currentColor;opacity:.4}.round{font-size:18px}.phase-range{position:absolute;left:65px;top:104px;color:var(--ink);opacity:.7;font-size:10px;letter-spacing:4px}.scene-footer{position:absolute;left:65px;bottom:35px;color:var(--ink);opacity:.65;font-size:10px;letter-spacing:5px}
+#wind{display:none}
+.petal-field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);opacity:0;filter:drop-shadow(0 2px 2px #46384c22);will-change:transform,opacity}
+.petal span,.petal svg{display:block;width:100%;height:100%;overflow:visible}
+.petal svg{fill:var(--petal-main);stroke:var(--petal-edge);stroke-width:.5}
+.petal.alt svg{fill:var(--petal-alt)}.petal .flower-center{fill:#d9b05e;stroke:none}
+.petal.near{filter:blur(.5px) drop-shadow(0 3px 4px #46384c20)}
+.layer-background #wind,.layer-background .petal-field,.layer-background #offline{display:none}
+.layer-foreground .backdrop,.layer-foreground .scene-heading,.layer-foreground .phase-range,.layer-foreground .scene-footer{display:none}
+#offline{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#493b23;color:#ffe4a6;padding:4px 12px;font-size:12px;letter-spacing:1px}
+@keyframes season-front{0%{--wind-front:-180px}100%{--wind-front:2300px}}
+@keyframes air-visible{0%,82%,100%{opacity:0}8%,63%{opacity:1}}
+.petal.gold svg{fill:#f4d994;stroke:#fff1ca;stroke-width:.65}
+.petal.far{filter:none}.petal.near{filter:blur(.7px) drop-shadow(0 4px 5px #6e405626);z-index:2}
+.petal svg{stroke-width:.25;paint-order:stroke fill}
+@media(prefers-reduced-motion:reduce){.is-transitioning{animation:none;--wind-front:2500px}#wind,.petal-field{display:none!important}.is-transitioning #board-next{-webkit-mask:none;mask:none}}
+
+/* Game opening: X48 Y150, 1440 x 810. All decoration stays outside it. */
+.game-frame{position:absolute;left:38px;top:140px;width:1460px;height:830px;border:2px solid var(--ink);border-radius:3px;pointer-events:none;box-shadow:0 0 0 3px #fff5,0 0 0 5px #b79c695c,0 6px 22px #33223826;transition:border-color 7s,color 7s;color:var(--ink)}
+.game-frame:before{content:"";position:absolute;inset:3px;border:1px solid #fff9;pointer-events:none}
+.game-frame:after{content:"";position:absolute;inset:7px;border:1px solid var(--ink);opacity:.5;pointer-events:none}
+.frame-corner{position:absolute;width:64px;height:64px;border-color:currentColor;border-style:solid;border-width:0;filter:drop-shadow(0 1px 0 #fff9)}
+.frame-corner:after{content:"";position:absolute;width:9px;height:9px;background:#e9d6a9;border:1px solid currentColor;transform:rotate(45deg)}
+.frame-corner.tl{left:-7px;top:-7px;border-top-width:3px;border-left-width:3px}.frame-corner.tr{right:-7px;top:-7px;border-top-width:3px;border-right-width:3px}.frame-corner.bl{left:-7px;bottom:-7px;border-bottom-width:3px;border-left-width:3px}.frame-corner.br{right:-7px;bottom:-7px;border-bottom-width:3px;border-right-width:3px}
+.frame-corner.tl:after{left:-6px;top:-6px}.frame-corner.tr:after{right:-6px;top:-6px}.frame-corner.bl:after{left:-6px;bottom:-6px}.frame-corner.br:after{right:-6px;bottom:-6px}
+.frame-gem{position:absolute;left:50%;width:70px;height:6px;background:linear-gradient(90deg,transparent,currentColor,transparent);transform:translateX(-50%)}
+.frame-gem:after{content:"";position:absolute;left:30px;top:-3px;width:10px;height:10px;transform:rotate(45deg);background:#eee0bc;border:1px solid currentColor}.frame-gem.top{top:-3px}.frame-gem.bottom{bottom:-3px}
+.layer-foreground .game-frame{display:none}
+/* Top-left layout; reserve the lower area for the streamer's own content. */
+.game-frame{left:14px;top:14px}
+.scene-heading{left:1530px;top:52px;gap:12px;letter-spacing:2px}.heading-name{font-size:24px;letter-spacing:2px}.scene-heading .heading-divider,.scene-heading .round{display:none}.phase-range{left:1530px;top:108px}
+.scene-footer{display:none}

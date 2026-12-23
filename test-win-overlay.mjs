@@ -1,0 +1,22 @@
+import vm from 'node:vm';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const code=fs.readFileSync(new URL('./win.js',import.meta.url),'utf8').split('// The first status establishes a baseline:')[1];
+let status={enabled:true,winLast:{id:'old',kind:'ron',player:'音無戀',at:new Date().toISOString()}},poll,plays=0;
+let decodes=0,loads=0;
+const image={addEventListener(name,fn){if(name==='loadeddata')this.ready=fn;},load(){loads++;this.ready();},play:async()=>{decodes++;},pause(){},removeAttribute(){}};
+const shot={classList:{remove(){},add(){plays++;}},querySelector(s){return s==='video'?image:{};},offsetWidth:1920};
+const context={background:false,preview:false,canvas:{append(){}},document:{createElement:()=>shot},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},console,Date,setTimeout:()=>1,clearTimeout(){},setInterval(fn){poll=fn;},fetch:async url=>url==='/win.gif'?{ok:true,blob:async()=>({})}:{ok:true,json:async()=>status}};
+vm.runInNewContext('// The first status establishes a baseline:'+code,context);
+await new Promise(r=>setImmediate(r));assert.equal(plays,0,'old result on load');
+async function step(id,extra={}){status={enabled:true,winLast:{id,kind:'tsumo',player:'音無戀',at:new Date().toISOString(),...extra}};await poll();await new Promise(r=>setImmediate(r));}
+await step('new');assert.equal(plays,1,'own tsumo');
+await step('new');assert.equal(plays,1,'duplicate');
+await step('opponent',{player:'他人'});assert.equal(plays,1,'other player');
+await step('stale',{at:new Date(Date.now()-60000).toISOString()});assert.equal(plays,1,'old result');
+await step('ron',{kind:'ron'});assert.equal(plays,2,'own ron');
+status={enabled:false,winLast:{id:'paused',kind:'ron',player:'音無戀',at:new Date().toISOString()}};await poll();assert.equal(plays,2,'paused');
+console.log('PASS: initial baseline, own tsumo, duplicate, other player, stale, own ron, paused');
+assert.equal(loads,1,'asset loaded only once');
+assert.equal(decodes,2,'video starts for each accepted win');
+console.log('PASS: repeated wins reuse predecoded portrait');

@@ -1,0 +1,10 @@
+.venv-auto/
+node_modules/
+__pycache__/
+auto-config.json
+runtime-state.json
+*.tmp
+*.log
+win.webm
+win.gif
+.env
